@@ -1,0 +1,39 @@
+
+export function createChatLauncher(onClick) {
+    const button = document.createElement('button');
+
+    button.type = 'button';
+    button.id = 'chatassistant-launcher';
+
+    button.className = `
+        fixed bottom-6 right-6 z-50
+        w-16 h-16 rounded-full
+        bg-blue-600 hover:bg-blue-700
+        text-white shadow-xl
+        flex items-center justify-center
+        transition-all duration-300
+        hover:scale-105 active:scale-95
+    `;
+
+    button.setAttribute('aria-label', 'Open chat');
+
+    button.innerHTML = `
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="28"
+            height="28"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+        >
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/>
+        </svg>
+    `;
+
+    button.addEventListener('click', onClick);
+
+    return button;
+}

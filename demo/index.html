@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>ChatAssistant - Local Demo</title>
+  </head>
+
+  <body class="bg-slate-100 min-h-screen">
+    <main class="max-w-5xl mx-auto px-6 py-20">
+      <div class="bg-white rounded-2xl shadow-sm p-10">
+        <span class="text-blue-600 font-semibold"> ChatAssistant SDK </span>
+
+        <h1 class="text-4xl font-bold text-slate-900 mt-4">
+          Welcome to ChatAssistant
+        </h1>
+
+        <p class="text-slate-500 mt-4">Reusable JavaScript Chat Widget Demo.</p>
+
+        <button
+          id="open-chat"
+          class="mt-8 px-6 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700"
+        >
+          Open Chat
+        </button>
+      </div>
+    </main>
+
+    <script type="module">
+      console.log("DEMO SCRIPT STARTED");
+
+      import ChatAssistant from "/src/sdk/index.js";
+
+      console.log("CHAT ASSISTANT IMPORTED");
+
+      ChatAssistant.init({
+        // তোমার আগের configuration এখানে থাকবে
+      });
+
+      console.log("SDK INITIALIZED");
+      console.log("API:", ChatAssistant.config.api.baseUrl);
+      console.log("Socket:", ChatAssistant.config.socket.url);
+    </script>
+  </body>
+</html>

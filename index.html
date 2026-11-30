@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChatAssistant - Local Demo</title>
+  </head>
+  <body class="bg-slate-100 min-h-screen">
+    <main class="max-w-5xl mx-auto px-6 py-20">
+      <div class="bg-white rounded-2xl shadow-sm p-10">
+        <span class="text-blue-600 font-semibold"> ChatAssistant SDK </span>
+
+        <h1 class="text-4xl font-bold text-slate-900 mt-4">
+          Welcome to ChatAssistant
+        </h1>
+
+        <p class="text-slate-500 mt-4">Reusable JavaScript Chat Widget Demo.</p>
+
+        <button
+          id="open-chat"
+          class="mt-8 px-6 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700"
+        >
+          Open Chat
+        </button>
+      </div>
+    </main>
+
+    <script type="module">
+      import ChatAssistant from "/src/sdk/index.js";
+
+      ChatAssistant.init({
+        api: {
+          baseUrl: "https://helpdesk.csndev.com/api",
+
+          endpoints: {
+            affiliateSignup: "/v1/chat-app/affiliate/sign-up",
+            messages: "/v1/chat-app/messages",
+            sendMessage: "/v1/chat-app/send-message",
+          },
+
+          methods: {
+            affiliateSignup: "POST",
+            messages: "GET",
+            sendMessage: "POST",
+          },
+
+          headers: async () => {
+            const token = ChatAssistant.getToken();
+
+            if (!token) {
+              throw new Error("Authentication token not found");
+            }
+
+            return {
+              Authorization: `Bearer ${token}`,
+            };
+          },
+        },
+
+        socket: {
+          url: "https://helpdesktest.socket.csndev.com",
+          events: {
+            receiveMessage: "clientMessageReceived",
+          },
+        },
+
+        chat: {
+          type: "affiliate",
+        },
+      });
+
+      console.log("Starting chat history request...");
+
+      ChatAssistant.loadMessages()
+        .then((messages) => {
+          console.log("SUCCESS: Chat history loaded");
+          console.log("Messages:", messages);
+        })
+        .catch((error) => {
+          console.error("FAILED: Chat history loading failed");
+          console.error("Error:", error);
+        });
+
+      document.getElementById("open-chat")?.addEventListener("click", () => {
+        ChatAssistant.open();
+      });
+
+      console.log("SDK initialized:", ChatAssistant);
+    </script>
+  </body>
+</html>

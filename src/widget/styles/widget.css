@@ -1,0 +1,59 @@
+
+@import "tailwindcss";
+
+body {
+    font-family: Inter, Arial, sans-serif;
+}
+
+/* Chat Widget */
+#chatassistant-root {
+    font-family: Inter, Arial, sans-serif;
+}
+
+#chatassistant-root [hidden] {
+    display: none !important;
+}
+
+#chatassistant-window {
+    animation: chatassistant-appear 0.25s ease-out;
+}
+
+@keyframes chatassistant-appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+#chatassistant-messages {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+#chatassistant-messages::-webkit-scrollbar {
+    width: 5px;
+}
+
+#chatassistant-messages::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+@media (max-width: 480px) {
+    #chatassistant-window {
+        right: 12px;
+        bottom: 88px;
+        width: calc(100vw - 24px);
+        height: min(580px, calc(100dvh - 110px));
+    }
+
+    #chatassistant-launcher {
+        right: 16px;
+        bottom: 16px;
+    }
+}
